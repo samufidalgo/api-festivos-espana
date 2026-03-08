@@ -9,12 +9,12 @@ API REST en Vercel que devuelve los festivos nacionales y autonómicos de Españ
 
 ### Solo festivos nacionales
 ```
-GET /api/festivos?año=2026
+GET /api/festivos?year=2026
 ```
 
 ### Festivos nacionales + comunidad autónoma
 ```
-GET /api/festivos?año=2026&comunidad=madrid
+GET /api/festivos?year=2026&comunidad=madrid
 ```
 
 **Comunidades válidas:** madrid, cataluna, andalucia, valencia, galicia, euskadi, castilla-la-mancha, castilla-leon, aragon, asturias, cantabria, rioja, murcia, navarra, extremadura, baleares, canarias, ceuta, melilla
@@ -23,7 +23,7 @@ GET /api/festivos?año=2026&comunidad=madrid
 
 ```json
 {
-  "año": 2026,
+  "year": 2026,
   "comunidad": "madrid",
   "festivos": [
     {"fecha": "2026-01-01", "nombre": "Año Nuevo", "tipo": "nacional"},
@@ -48,4 +48,4 @@ O conecta el repositorio en [vercel.com](https://vercel.com) para despliegues au
 npx vercel dev
 ```
 
-Luego: `http://localhost:3000/api/festivos?año=2026&comunidad=madrid`
+Luego: `http://localhost:3000/api/festivos?year=2026&comunidad=madrid`

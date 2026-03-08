@@ -1,0 +1,137 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "API Festivos España",
+    "description": "API REST de festivos nacionales y autonómicos de España. Nacionales desde Nager (date.nager.at), regionales hardcodeados por comunidad.",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://api-festivos-espana.vercel.app",
+      "description": "Producción"
+    }
+  ],
+  "paths": {
+    "/api/festivos": {
+      "get": {
+        "summary": "Listar festivos",
+        "description": "Devuelve los festivos nacionales de España para el año indicado. Si se especifica `comunidad`, añade los festivos regionales de esa comunidad autónoma.",
+        "operationId": "getFestivos",
+        "parameters": [
+          {
+            "name": "year",
+            "in": "query",
+            "required": true,
+            "description": "Año del calendario (ej: 2025, 2026)",
+            "schema": {
+              "type": "integer",
+              "example": 2026
+            }
+          },
+          {
+            "name": "comunidad",
+            "in": "query",
+            "required": false,
+            "description": "Comunidad autónoma para incluir festivos regionales",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "madrid",
+                "cataluna",
+                "andalucia",
+                "valencia",
+                "galicia",
+                "euskadi",
+                "castilla-la-mancha",
+                "castilla-leon",
+                "aragon",
+                "asturias",
+                "cantabria",
+                "rioja",
+                "murcia",
+                "navarra",
+                "extremadura",
+                "baleares",
+                "canarias",
+                "ceuta",
+                "melilla"
+              ],
+              "example": "madrid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Lista de festivos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["year", "festivos"],
+                  "properties": {
+                    "year": {
+                      "type": "integer",
+                      "description": "Año consultado",
+                      "example": 2026
+                    },
+                    "comunidad": {
+                      "type": "string",
+                      "description": "Presente solo si se solicitó festivos regionales",
+                      "example": "madrid"
+                    },
+                    "festivos": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": ["fecha", "nombre", "tipo"],
+                        "properties": {
+                          "fecha": {
+                            "type": "string",
+                            "format": "date",
+                            "example": "2026-01-01"
+                          },
+                          "nombre": {
+                            "type": "string",
+                            "example": "Año Nuevo"
+                          },
+                          "tipo": {
+                            "type": "string",
+                            "enum": ["nacional", "regional"],
+                            "example": "nacional"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Parámetro inválido (year requerido, comunidad no válida)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": { "type": "string" },
+                    "comunidades_validas": {
+                      "type": "array",
+                      "items": { "type": "string" }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Método no permitido"
+          },
+          "502": {
+            "description": "Error del servicio externo (Nager)"
+          }
+        }
+      }
+    }
+  }
+}

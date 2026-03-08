@@ -2,8 +2,8 @@
  * API REST Festivos España - Vercel Serverless
  * Nacionales: API oficial Nager (date.nager.at) - PublicHolidays/{year}/ES
  * Regionales: datos hardcodeados por comunidad autónoma
- * GET /api/festivos?año=2026
- * GET /api/festivos?año=2026&comunidad=madrid
+ * GET /api/festivos?year=2026
+ * GET /api/festivos?year=2026&comunidad=madrid
  */
 
 const NAGER_API = 'https://date.nager.at/api/v3/PublicHolidays';
@@ -120,12 +120,12 @@ module.exports = async function handler(req, res) {
     return;
   }
 
-  const año = req.query.año ? parseInt(req.query.año, 10) : null;
+  const year = req.query.year ? parseInt(req.query.year, 10) : null;
   const comunidad = (req.query.comunidad || '').toLowerCase().trim();
 
-  if (!año || isNaN(año)) {
+  if (!year || isNaN(year)) {
     res.status(400).json({
-      error: 'Parámetro "año" requerido y debe ser un año válido (ej: 2025, 2026).'
+      error: 'Parámetro "year" requerido y debe ser un año válido (ej: 2025, 2026).'
     });
     return;
   }
@@ -140,7 +140,7 @@ module.exports = async function handler(req, res) {
 
   let nacionales;
   try {
-    nacionales = await obtenerFestivosNacionales(año);
+    nacionales = await obtenerFestivosNacionales(year);
   } catch (err) {
     res.status(502).json({
       error: 'No se pudieron obtener los festivos nacionales. Servicio externo no disponible.',
@@ -152,13 +152,13 @@ module.exports = async function handler(req, res) {
   let festivos = [...nacionales];
 
   if (comunidad && FESTIVOS_REGIONALES[comunidad]) {
-    festivos = festivos.concat(regionalesParaAño(comunidad, año));
+    festivos = festivos.concat(regionalesParaAño(comunidad, year));
   }
 
   festivos = ordenarPorFecha(festivos);
 
   const respuesta = {
-    año,
+    year,
     ...(comunidad && { comunidad }),
     festivos
   };
