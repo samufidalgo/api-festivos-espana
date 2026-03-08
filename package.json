@@ -1,0 +1,5 @@
+{
+  "name": "api-festivos",
+  "version": "1.0.0",
+  "description": "API REST de festivos nacionales y autonómicos de España para Vercel"
+}
